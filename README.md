@@ -13,6 +13,7 @@ Local reproducible substitute for AWS Glue using Python (pandas, pyarrow, duckdb
 - data/clean/economic_clean.duckdb
 - data/quarantine/*_quarantine.csv (Kosovo)
 - docs/data_sources_and_licenses.md
-- ## Automated Pipeline
+-
+-  ## Automated Pipeline
 ```powershell
 .\run_pipeline.ps1
