@@ -1,0 +1,121 @@
+iso3,country_col,col_index,purchasing_power,inflation_2024
+ALB,Albania,42.1,39.9,4.0
+ARE,United Arab Emirates,55.8,127.9,2.3
+ARG,Argentina,29.4,41.5,93.7
+ARM,Armenia,41.0,38.5,4.0
+AUS,Australia,70.2,127.4,4.0
+AUT,Austria,65.1,102.4,3.7
+AZE,Azerbaijan,31.2,37.2,5.6
+BEL,Belgium,61.1,109.8,4.3
+BGD,Bangladesh,22.5,33.1,7.9
+BGR,Bulgaria,38.3,68.4,3.0
+BHR,Bahrain,52.3,105.0,1.4
+BHS,Bahamas,85.0,54.6,3.2
+BIH,Bosnia And Herzegovina,35.0,56.9,3.0
+BLR,Belarus,26.4,51.8,5.7
+BOL,Bolivia,27.6,37.9,4.4
+BRA,Brazil,30.2,37.2,4.5
+BRB,Barbados,76.6,43.5,3.1
+BWA,Botswana,30.1,64.4,4.7
+CAN,Canada,64.8,103.7,2.4
+CHE,Switzerland,101.1,158.7,2.0
+CHL,Chile,39.1,45.1,3.6
+CHN,China,31.7,73.3,1.7
+CMR,Cameroon,37.3,10.5,4.8
+COL,Colombia,28.8,33.7,5.2
+CRI,Costa Rica,52.3,46.2,1.9
+CUB,Cuba,46.7,2.3,
+CYP,Cyprus,54.7,71.4,2.4
+CZE,Czech Republic,46.6,84.0,4.6
+DEU,Germany,62.2,120.2,3.5
+DNK,Denmark,72.3,127.2,2.8
+DOM,Dominican Republic,37.9,28.7,4.2
+DZA,Algeria,28.9,29.9,6.8
+ECU,Ecuador,32.6,41.6,1.8
+EGY,Egypt,21.0,20.0,32.2
+ESP,Spain,47.3,92.1,3.9
+EST,Estonia,52.0,80.4,3.8
+FIN,Finland,63.2,118.0,1.9
+FJI,Fiji,35.4,68.0,3.5
+FRA,France,63.7,102.4,2.5
+GBR,United Kingdom,62.0,115.2,3.7
+GEO,Georgia,33.4,35.3,2.7
+GHA,Ghana,30.9,18.4,23.2
+GRC,Greece,52.0,53.0,2.8
+GTM,Guatemala,38.8,34.5,5.5
+HKG,Hong Kong (China),70.8,109.3,2.3
+HRV,Croatia,45.5,75.0,4.2
+HUN,Hungary,41.7,63.4,6.6
+IDN,Indonesia,26.7,31.7,2.5
+IND,India,21.2,82.6,4.6
+IRL,Ireland,64.4,101.1,3.0
+IRN,Iran,26.4,26.0,32.5
+IRQ,Iraq,29.3,50.4,3.6
+ISL,Iceland,83.0,120.3,4.5
+ISR,Israel,62.7,99.4,3.0
+ITA,Italy,56.2,78.3,2.6
+JAM,Jamaica,53.9,32.7,5.0
+JOR,Jordan,41.2,45.5,2.6
+JPN,Japan,46.1,117.0,2.9
+KAZ,Kazakhstan,31.7,44.7,9.0
+KEN,Kenya,30.2,34.2,6.6
+KGZ,Kyrgyzstan,27.6,30.7,8.6
+KHM,Cambodia,37.3,23.9,3.0
+KOR,South Korea,60.1,109.4,2.3
+KWT,Kuwait,42.1,161.8,3.1
+LBN,Lebanon,41.8,25.4,
+LBY,Libya,20.4,42.0,2.9
+LKA,Sri Lanka,34.6,17.5,
+LTU,Lithuania,47.1,75.5,3.9
+LUX,Luxembourg,62.4,182.5,3.3
+LVA,Latvia,49.1,66.9,4.2
+MAR,Morocco,29.5,38.6,3.5
+MDA,Moldova,34.0,46.6,5.0
+MDG,Madagascar,24.5,15.6,8.8
+MEX,Mexico,40.2,45.4,3.8
+MKD,North Macedonia,33.0,51.0,4.3
+MLT,Malta,52.8,68.1,3.1
+MNE,Montenegro,39.4,52.9,4.3
+MUS,Mauritius,37.1,43.2,6.5
+MYS,Malaysia,30.0,79.9,2.7
+NGA,Nigeria,31.4,11.0,23.0
+NLD,Netherlands,63.1,124.9,4.2
+NOR,Norway,76.0,114.7,3.7
+NPL,Nepal,25.5,25.4,6.7
+NZL,New Zealand,64.6,121.0,2.7
+OMN,Oman,42.4,139.8,1.7
+PAK,Pakistan,18.8,29.1,23.6
+PAN,Panama,46.4,42.2,1.9
+PER,Peru,30.0,34.8,2.9
+PHL,Philippines,31.0,33.3,3.2
+POL,Poland,40.8,85.8,6.4
+PRI,Puerto Rico,63.3,103.5,1.5
+PRT,Portugal,45.1,56.9,3.4
+PRY,Paraguay,25.4,34.6,4.1
+PSE,Palestine,41.6,46.1,2.7
+QAT,Qatar,51.3,161.1,2.3
+ROU,Romania,37.5,63.8,5.8
+RUS,Russia,31.0,50.6,6.3
+SAU,Saudi Arabia,45.3,134.9,2.2
+SGP,Singapore,76.7,111.1,3.5
+SLV,El Salvador,39.5,31.9,2.4
+SRB,Serbia,37.7,50.2,5.3
+SVK,Slovakia,46.7,68.3,4.8
+SVN,Slovenia,49.9,80.9,4.2
+SWE,Sweden,59.3,122.6,3.6
+SYR,Syria,24.0,5.5,
+THA,Thailand,34.1,40.8,1.6
+TTO,Trinidad And Tobago,52.6,43.7,2.9
+TUN,Tunisia,28.1,32.2,9.8
+TUR,Turkey,37.4,49.0,62.5
+TWN,Taiwan,45.2,95.1,1.5
+TZA,Tanzania,23.8,25.9,4.0
+UGA,Uganda,29.1,17.8,4.7
+UKR,Ukraine,25.9,39.5,13.0
+URY,Uruguay,54.1,56.3,5.9
+USA,United States,70.4,142.3,2.8
+UZB,Uzbekistan,26.4,39.3,10.0
+VEN,Venezuela,38.3,14.7,200.0
+VNM,Vietnam,28.7,40.5,3.4
+ZAF,South Africa,34.5,102.8,4.8
+ZWE,Zimbabwe,37.2,26.1,222.4
