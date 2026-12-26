@@ -24,8 +24,8 @@ Local reproducible substitute for AWS Glue using Python (pandas, pyarrow, duckdb
 ## Team Contribution (~50/50)
 | Member | Responsibilities |
 | --- | --- |
-| Manar | Planning/initial pipeline setup, core ingestion/cleaning scope, and dashboard/visualization integration |
-| Sadeel Al-Adhamat | ISO-3 mapping & governance (rules 6-9), `reports/dq_results.json`, `docs/*`, `sql/analytics_queries.sql`, `run_pipeline.ps1`, and repo audit |
+| Manar Maan | Planning/initial pipeline setup, core ingestion/cleaning scope, and dashboard/visualization integration |
+| Sadeel Ibrahim | ISO-3 mapping & governance (rules 6-9), `reports/dq_results.json`, `docs/*`, `sql/analytics_queries.sql`, `run_pipeline.ps1`, and repo audit |
 
 ## Limitations
 - Geographic skew: US records represent roughly 75% of salaries after deduplication; analytical country rankings use `HAVING COUNT(*) >= 5`.
