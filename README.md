@@ -1,4 +1,25 @@
+<div align="center">
+
 # AI Salary & Economic Pipeline
+
+### Global AI Salaries | Economic Indicators | Purchasing Power
+
+![Python](https://img.shields.io/badge/Python-Data%20Engineering-2563EB?logo=python&logoColor=white)
+![DuckDB](https://img.shields.io/badge/DuckDB-Analytics-0891B2?logo=duckdb&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-0E7490?logo=streamlit&logoColor=white)
+![Pipeline](https://img.shields.io/badge/Last%20Local%20Test-Passed-059669)
+![Coverage](https://img.shields.io/badge/Economic%20Coverage-99.57%25-0284C7)
+
+**2,584 clean salary records | 78 countries | 4 work years**
+
+</div>
+
+## 👥 Team Members
+
+- **Manar Ma`n Abu Irsheid**
+- **Sadeel Ibrahim Aladamat**
+
+## Project Overview
 
 An end-to-end Data Engineering project integrating global AI salary data with economic indicators to analyze nominal salaries, cost of living, inflation, and estimated purchasing power.
 
@@ -11,19 +32,43 @@ The pipeline runs locally on Windows using Python, Pandas, DuckDB, PyArrow, PyCo
 | AI Salaries | Global AI and data-related salaries | 3,755 |
 | Cost of Living | Country-level economic indicators for 2024 | 121 |
 | Global Inflation | Historical country-level inflation data | 196 |
-| World Bank API | Annual inflation indicators, 2020–2024 | 1,330 |
+| World Bank API | Annual inflation indicators, 2020-2024 | 1,330 |
 
-Source documentation and licensing information are available in `docs/data_sources_and_licenses.md`.
+Source documentation and licensing information are available in [Data Sources and Licenses](docs/data_sources_and_licenses.md).
 
 ## Pipeline Architecture
 
-### Job 1 — Raw Data Ingestion
+```mermaid
+flowchart TD
+    A[CSV Sources] --> C[Job 1: Raw Ingestion]
+    B[World Bank API] --> C
+    C --> D[Raw Layer]
+    D --> E[Job 2: Cleaning and Quality]
+    E --> F[Clean Layer and Economic Mart]
+    E --> Q[Quarantine and Quality Reports]
+    F --> G[Job 3: Data Integration]
+    G --> H[Curated Layer and Star Schema]
+    H --> I[Streamlit Analytics Dashboard]
+    Q -.-> I
+    classDef source fill:#DBEAFE,stroke:#2563EB,color:#172554
+    classDef process fill:#164E63,stroke:#22D3EE,color:#FFFFFF
+    classDef storage fill:#CFFAFE,stroke:#0891B2,color:#164E63
+    classDef quality fill:#FEF3C7,stroke:#D97706,color:#78350F
+    classDef dashboard fill:#1E3A8A,stroke:#38BDF8,color:#FFFFFF
+    class A,B source
+    class C,E,G process
+    class D,F,H storage
+    class Q quality
+    class I dashboard
+```
+
+### Job 1 - Raw Data Ingestion
 
 - Ingest CSV datasets and World Bank API data.
 - Store raw data in date-based partitions.
 - Add ingestion metadata, timestamps, source filenames, and batch identifiers.
 
-### Job 2 — Data Cleaning and Quality
+### Job 2 - Data Cleaning and Quality
 
 - Convert numeric fields to appropriate data types.
 - Standardize country identifiers using ISO-3 codes.
@@ -34,7 +79,7 @@ Source documentation and licensing information are available in `docs/data_sourc
 - Generate data quality reports.
 - Build and validate the economic data mart.
 
-### Job 3 — Data Integration
+### Job 3 - Data Integration
 
 - Integrate salary records with cost-of-living indicators using ISO-3 country codes.
 - Integrate World Bank inflation data using country and work year.
@@ -45,41 +90,61 @@ Source documentation and licensing information are available in `docs/data_sourc
 
 ## Technology Stack
 
-- Python
-- Pandas
-- DuckDB
-- PyArrow
-- PyCountry
-- PowerShell
-- Streamlit
-- Plotly
-- Git and GitHub
+| Component | Technologies |
+| --- | --- |
+| Programming and processing | Python, Pandas, PyCountry |
+| Storage and analytics | DuckDB, PyArrow, Parquet |
+| Automation | PowerShell |
+| Visualization | Streamlit, Plotly |
+| Version control | Git and GitHub |
 
 ## Quick Run
 
-Install dependencies:
+### 1. Clone the repository
 
 ```cmd
+git clone https://github.com/sadeel-ibrahim/ai-salary-pipeline.git
+cd ai-salary-pipeline
+```
+
+### 2. Prepare the source datasets
+
+Create `data/raw_local/` if it does not exist and place the three original CSV datasets in it:
+
+```text
+data/raw_local/
+  ds_salaries.csv
+  Cost_of_Living_Index_by_Country_2024.csv
+  global_inflation_data.csv
+```
+
+> **Important:** Local source datasets must be supplied separately after a fresh clone. See `docs/data_sources_and_licenses.md` for source and licensing information. Filenames must match the ingestion script exactly. Internet access is required for World Bank API ingestion.
+
+### 3. Create a virtual environment and install dependencies
+
+```cmd
+python -m venv .venv
+.venv\Scripts\activate.bat
 python -m pip install -r requirements.txt
 ```
 
-Run the complete pipeline from Windows CMD:
+### 4. Run the complete pipeline from Windows CMD
 
 ```cmd
 powershell -ExecutionPolicy Bypass -File run_pipeline.ps1
 ```
 
-Launch the interactive dashboard:
+### 5. Launch the interactive dashboard
 
 ```cmd
 python -m streamlit run dashboard/app.py
 ```
 
-Open the dashboard at:
-
-http://localhost:8501
+Open [http://localhost:8501](http://localhost:8501).
 
 ## Pipeline Execution Results
+
+The following results reflect the final observed local pipeline execution.
 
 | Metric | Result |
 | --- | ---: |
@@ -96,7 +161,7 @@ http://localhost:8501
 | Year dimension records | 4 |
 | Complete economic records | 2,573 |
 | Incomplete economic records | 11 |
-| Economic data coverage | 99.57% |
+| Economic data coverage | **99.57%** |
 | Country orphan records | 0 |
 | Year orphan records | 0 |
 
@@ -119,7 +184,14 @@ Additional World Bank validation checks include country-code validity, year rang
 
 Rejected records are preserved in quarantine files with rejection reasons.
 
-Economic validation rules 6–9, salary row reconciliation, and curated referential integrity passed during the final observed pipeline execution.
+| Final observed validation | Result |
+| --- | --- |
+| Economic DQ 6 | PASS (435/435) |
+| Economic DQ 7 | PASS (4/4) |
+| Economic DQ 8 | PASS (7,928/7,928) |
+| Economic DQ 9 | PASS (120/120) |
+| Salary row reconciliation | PASS |
+| Curated referential integrity | PASS |
 
 ## Star Schema
 
@@ -130,6 +202,16 @@ The curated analytical database contains:
 - `dim_year`: Work years and period labels.
 
 The fact table is logically related to the dimensions through `iso3_code` and `year`.
+
+```mermaid
+flowchart LR
+    C[dim_country] -->|iso3_code| F[fact_salary_econ]
+    Y[dim_year] -->|year| F
+    classDef dim fill:#CFFAFE,stroke:#0891B2,color:#164E63
+    classDef fact fill:#1E3A8A,stroke:#38BDF8,color:#FFFFFF
+    class C,Y dim
+    class F fact
+```
 
 ## Formulas
 
@@ -151,14 +233,25 @@ Negative purchasing power gaps indicate that estimated purchasing power exceeds 
 
 ## Interactive Dashboard
 
+### Key Performance Indicators
+
+| KPI | Final observed dashboard |
+| --- | ---: |
+| Salary Records | 2,584 |
+| Average Salary (USD) | $133,409 |
+| Average Real Purchasing Power | $190,012 |
+| Economic Data Coverage | 99.57% |
+
 The Streamlit dashboard includes six analytical sections:
 
-- Overview
-- Country Analysis
-- Economic Analysis
-- Data Quality
-- Data Explorer
-- Pipeline Architecture
+| Section | Purpose |
+| --- | --- |
+| Overview | Key indicators and overall salary analysis |
+| Country Analysis | Geographic salary comparisons |
+| Economic Analysis | Inflation, cost of living and estimated purchasing power |
+| Data Quality | Validation and coverage insights |
+| Data Explorer | Explore and download filtered records |
+| Pipeline Architecture | Explain the data engineering workflow |
 
 Interactive features include:
 
@@ -192,6 +285,7 @@ Interactive features include:
 ### Quality and Governance
 
 - `data/quarantine/*_quarantine.csv`
+- `reports/dq_results.json`
 - `reports/dq_salaries_results.json`
 - `reports/dq_world_bank_results.json`
 - `reports/dq_integration_results.json`
@@ -201,14 +295,14 @@ Interactive features include:
 
 | Member | Responsibilities |
 | --- | --- |
-| Manar Maan | Planning/initial pipeline setup, core ingestion/cleaning scope, and dashboard/visualization integration |
-| Sadeel Ibrahim | ISO-3 mapping & governance (rules 6-9), `reports/dq_results.json`, `docs/*`, `sql/analytics_queries.sql`, `run_pipeline.ps1`, and repo audit |
+| Manar Ma`n Abu Irsheid | Planning/initial pipeline setup, core ingestion/cleaning scope, and dashboard/visualization integration |
+| Sadeel Ibrahim Aladamat | ISO-3 mapping & governance (rules 6-9), `reports/dq_results.json`, `docs/*`, `sql/analytics_queries.sql`, `run_pipeline.ps1`, and repo audit |
 
 ## Limitations
 
 - Geographic skew: United States records represent approximately 73.3% of the cleaned salary dataset.
 - Country rankings require at least five salary records to reduce small-sample distortion.
-- Salary records cover 2020–2023, while cost-of-living indicators represent a 2024 reference snapshot.
+- Salary records cover 2020-2023, while cost-of-living indicators represent a 2024 reference snapshot.
 - Missing economic values are preserved as NULL without synthetic imputation.
 - The 2024 economic mart contains four countries with missing inflation values: CUB, LBN, LKA, and SYR.
 - Kosovo records are quarantined during ISO-3 mapping.
@@ -228,3 +322,13 @@ Interactive features include:
 DuckDB is used for Parquet reading in the validation and curated integration stages.
 
 This avoids a PyArrow Parquet-reading runtime crash observed on the local Windows environment. Performance measurements are hardware-dependent and should be repeated after implementation changes.
+
+---
+
+<div align="center">
+
+**AI Salary & Economic Pipeline**
+
+Data Engineering Project | Manar Ma`n Abu Irsheid & Sadeel Ibrahim Aladamat
+
+</div>
