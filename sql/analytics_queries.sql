@@ -1,14 +1,46 @@
--- 1. Avg salary by ISO-3
-SELECT iso3_code, AVG(salary_usd) AS avg_salary_usd FROM salaries_clean GROUP BY iso3_code;
+﻿-- Query 1: Cost of living & purchasing power summary (2024)
+SELECT
+    iso3,
+    country_col,
+    col_index,
+    purchasing_power,
+    inflation_2024
+FROM read_csv_auto('data/clean/country_economics_2024.csv', header=true)
+ORDER BY col_index DESC
+LIMIT 20;
 
--- 2. 2024 inflation NULL audit
-SELECT iso3_code, inflation_2024 FROM country_economics_2024 WHERE iso3_code IN (CUB,LBN,LKA,SYR);
+-- Query 2: Inflation 2024 null disclosure check for expected countries
+SELECT
+    iso3,
+    country_col,
+    inflation_2024
+FROM read_csv_auto('data/clean/country_economics_2024.csv', header=true)
+WHERE iso3 IN ('CUB', 'LBN', 'LKA', 'SYR')
+ORDER BY iso3;
 
--- 3. Join salaries with economics
-SELECT s.iso3_code, AVG(s.salary_usd) AS avg_salary_usd, e.inflation_2024 FROM salaries_clean s LEFT JOIN country_economics_2024 e ON s.iso3_code = e.iso3_code GROUP BY s.iso3_code, e.inflation_2024;
+-- Query 3: Inflation long-table row counts & year coverage by ISO-3
+SELECT
+    iso3,
+    COUNT(*) AS observations,
+    MIN(year) AS min_year,
+    MAX(year) AS max_year,
+    ROUND(AVG(inflation_rate), 2) AS avg_inflation_rate
+FROM read_parquet('data/clean/global_inflation_long.parquet')
+GROUP BY iso3
+ORDER BY observations DESC
+LIMIT 20;
 
--- 4. Regional counts
-SELECT region_group, COUNT(*) AS cnt FROM dim_country_regions GROUP BY region_group;
+-- Query 4: Economic mart completeness summary (matched vs null inflation_2024)
+SELECT
+    CASE WHEN inflation_2024 IS NULL THEN 'MISSING_2024_INFLATION' ELSE 'MATCHED_2024_INFLATION' END AS status,
+    COUNT(*) AS country_count
+FROM read_csv_auto('data/clean/country_economics_2024.csv', header=true)
+GROUP BY 1
+ORDER BY status;
 
--- 5. Quarantine check
-SELECT * FROM quarantine_records WHERE LOWER(country_name) LIKE %kosovo%;
+-- Query 5: Quarantine audit records (including Kosovo check)
+SELECT *
+FROM read_csv_auto('data/quarantine/*_quarantine.csv', union_by_name=true)
+WHERE LOWER(CAST(columns(* EXCLUDE (quarantine_reason)) AS VARCHAR)) LIKE '%kosovo%'
+   OR quarantine_reason IS NOT NULL
+LIMIT 50;

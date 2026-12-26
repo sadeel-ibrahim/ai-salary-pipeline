@@ -18,14 +18,18 @@ long_df["year"] = long_df["year"].astype(int)
 long_df["inflation_rate"] = pd.to_numeric(long_df["inflation_rate"], errors="coerce")
 long_df = long_df.dropna(subset=["inflation_rate"]).sort_values(["iso3", "year"])
 
-long_path = CLEAN_DIR / "global_inflation_long.parquet"
-long_df.to_parquet(long_path, index=False)
-
 col_df = pd.read_csv(CLEAN_DIR / "cost_of_living_2024_iso3.csv")
+
+long_path = CLEAN_DIR / "global_inflation_long.parquet"
 col_path = CLEAN_DIR / "cost_of_living_2024.parquet"
-col_df.to_parquet(col_path, index=False)
 
 con = duckdb.connect(str(CLEAN_DIR / "economic_clean.duckdb"))
+con.register("long_df_view", long_df)
+con.register("col_df_view", col_df)
+
+con.execute("COPY long_df_view TO ? (FORMAT PARQUET)", [str(long_path)])
+con.execute("COPY col_df_view TO ? (FORMAT PARQUET)", [str(col_path)])
+
 con.execute("CREATE OR REPLACE TABLE inflation_long AS SELECT * FROM read_parquet(?)", [str(long_path)])
 con.execute("CREATE OR REPLACE TABLE cost_of_living_2024 AS SELECT * FROM read_parquet(?)", [str(col_path)])
 
