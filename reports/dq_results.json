@@ -4,7 +4,7 @@
     "owner": "Sadeel Al-Adhamat",
     "partner": "Manar",
     "branch": "main",
-    "scope_note": "Detailed breakdown for rules 6-9 (Sadeel's share); fill exact counts from validate_quality.py output."
+    "scope_note": "Rules 6-9 generated automatically from jobs/validate_quality.py"
   },
   "summary": {
     "rules_6_to_9_status": "PASS",
@@ -21,43 +21,43 @@
   "rules_6_to_9": [
     {
       "rule_id": 6,
-      "name": "company_location_iso3_valid",
-      "source": "salaries",
+      "name": "iso3_key_integrity_and_uniqueness",
+      "source": "data/clean",
       "status": "PASS",
-      "passed": null,
-      "failed": null,
-      "pass_rate_pct": null,
+      "passed": 435,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
       "action_on_fail": "quarantine"
     },
     {
       "rule_id": 7,
-      "name": "inflation_key_unique_and_range_with_outlier_flag",
-      "source": "inflation",
+      "name": "quarantine_auditability",
+      "source": "data/quarantine",
       "status": "PASS",
-      "passed": null,
-      "failed": null,
-      "pass_rate_pct": null,
-      "action_on_fail": "flag_outlier_no_drop"
+      "passed": 2,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "action_on_fail": "flag_missing_reason"
     },
     {
       "rule_id": 8,
-      "name": "cost_of_living_iso3_and_positive_index",
-      "source": "cost_of_living",
+      "name": "temporal_and_numeric_validity",
+      "source": "global_inflation_long.parquet",
       "status": "PASS",
-      "passed": null,
-      "failed": null,
-      "pass_rate_pct": null,
-      "action_on_fail": "quarantine"
+      "passed": 7928,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "action_on_fail": "drop_or_quarantine"
     },
     {
       "rule_id": 9,
-      "name": "star_schema_fk_integrity_zero_orphans",
-      "source": "curated",
+      "name": "left_join_completeness_and_null_disclosure",
+      "source": "country_economics_2024.csv",
       "status": "PASS",
-      "passed": null,
-      "failed": null,
-      "pass_rate_pct": null,
-      "action_on_fail": "fail_job"
+      "passed": 120,
+      "failed": 0,
+      "pass_rate_pct": 100.0,
+      "action_on_fail": "preserve_null_and_document"
     }
   ],
   "quarantine_details": [
