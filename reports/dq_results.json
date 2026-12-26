@@ -1,12 +1,80 @@
 {
-  "rules_6_to_9": "PASS",
-  "quarantine": [
-    "Kosovo"
+  "meta": {
+    "project": "ai-salary-pipeline",
+    "owner": "Sadeel Al-Adhamat",
+    "partner": "Manar",
+    "branch": "main",
+    "scope_note": "Detailed breakdown for rules 6-9 (Sadeel's share); fill exact counts from validate_quality.py output."
+  },
+  "summary": {
+    "rules_6_to_9_status": "PASS",
+    "quarantined_entities": [
+      "Kosovo"
+    ],
+    "inflation_2024_null_countries": [
+      "CUB",
+      "LBN",
+      "LKA",
+      "SYR"
+    ]
+  },
+  "rules_6_to_9": [
+    {
+      "rule_id": 6,
+      "name": "company_location_iso3_valid",
+      "source": "salaries",
+      "status": "PASS",
+      "passed": null,
+      "failed": null,
+      "pass_rate_pct": null,
+      "action_on_fail": "quarantine"
+    },
+    {
+      "rule_id": 7,
+      "name": "inflation_key_unique_and_range_with_outlier_flag",
+      "source": "inflation",
+      "status": "PASS",
+      "passed": null,
+      "failed": null,
+      "pass_rate_pct": null,
+      "action_on_fail": "flag_outlier_no_drop"
+    },
+    {
+      "rule_id": 8,
+      "name": "cost_of_living_iso3_and_positive_index",
+      "source": "cost_of_living",
+      "status": "PASS",
+      "passed": null,
+      "failed": null,
+      "pass_rate_pct": null,
+      "action_on_fail": "quarantine"
+    },
+    {
+      "rule_id": 9,
+      "name": "star_schema_fk_integrity_zero_orphans",
+      "source": "curated",
+      "status": "PASS",
+      "passed": null,
+      "failed": null,
+      "pass_rate_pct": null,
+      "action_on_fail": "fail_job"
+    }
   ],
-  "inflation_2024_null_countries": [
-    "CUB",
-    "LBN",
-    "LKA",
-    "SYR"
-  ]
+  "quarantine_details": [
+    {
+      "entity": "Kosovo",
+      "target_path": "data/quarantine/*_quarantine.csv",
+      "reason": "Unmapped / non-standard ISO-3 country mapping during normalization audit"
+    }
+  ],
+  "inflation_2024_null_documentation": {
+    "countries": [
+      "CUB",
+      "LBN",
+      "LKA",
+      "SYR"
+    ],
+    "treatment": "Preserved as null (no synthetic imputation)",
+    "reason": "Missing 2024 inflation coverage in source dataset/join"
+  }
 }
