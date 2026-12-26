@@ -34,3 +34,6 @@ Local reproducible substitute for AWS Glue using Python (pandas, pyarrow, duckdb
 
 ## Cost & Security
 - Local execution (zero cloud cost), no secrets or `.env` files committed to `main`, verified via clean `git clone` audits.
+## Benchmark (Local Sample Read)
+- `global_inflation_long.parquet` (7,928 rows via pandas): 631.40 ms; `country_economics_2024.csv` (120 rows via pandas): 15.79 ms.
+- `economic_clean.duckdb` (`cost_of_living_2024`, 120 rows `COUNT(*)`): 4.21 ms; tables: `cost_of_living_2024`, `inflation_long`.
