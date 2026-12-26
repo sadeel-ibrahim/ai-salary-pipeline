@@ -1,12 +1,15 @@
 ﻿from pathlib import Path
 import pandas as pd
+import duckdb
 
 clean_dir = Path("data/clean")
 quarantine_dir = Path("data/quarantine")
 
 col_clean = pd.read_csv(clean_dir / "cost_of_living_2024_iso3.csv")
 inf_clean = pd.read_csv(clean_dir / "global_inflation_iso3.csv")
-inf_long = pd.read_parquet(clean_dir / "global_inflation_long.parquet")
+inf_long = duckdb.read_parquet(
+    str(clean_dir / "global_inflation_long.parquet")
+).df()
 mart = pd.read_csv(clean_dir / "country_economics_2024.csv")
 
 # Rule 6: ISO-3 key integrity & uniqueness in 2024 mart
@@ -37,3 +40,10 @@ r9 = len(mart) == len(col_clean) and actual_missing == expected_missing
 
 for name, ok in [("Rule 6", r6), ("Rule 7", r7), ("Rule 8", r8), ("Rule 9", r9)]:
     print(f"{name}: {'PASS' if ok else 'FAIL'}")
+
+
+
+if not all([r6, r7, r8, r9]):
+    raise RuntimeError("Data quality validation failed.")
+
+print("All economic data quality rules passed.")

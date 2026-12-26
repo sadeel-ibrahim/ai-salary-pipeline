@@ -5,3 +5,17 @@ __pycache__/
 data/raw_local/
 data/quarantine/
 *.csv
+# Generated pipeline outputs
+data/raw/
+data/curated/
+data/clean/salaries_clean.parquet
+data/clean/world_bank_inflation.parquet
+
+# Local backups and test files
+dashboard/app_backup.py
+test.parquet
+test_duckdb.parquet
+5]power
+
+# Local secrets
+.streamlit/secrets.toml

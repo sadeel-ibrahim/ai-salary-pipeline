@@ -102,6 +102,5 @@ def process_dataset(filename: str, country_col: str, prefix: str) -> None:
         print("  Quarantined countries:", quarantine[country_col].unique().tolist())
 
 if __name__ == "__main__":
-    process_dataset("cost_of_living_2024.csv", "Country", "cost_of_living_2024")
+    process_dataset("Cost_of_Living_Index_by_Country_2024.csv", "Country", "cost_of_living_2024")
     process_dataset("global_inflation_data.csv", "country_name", "global_inflation")
-
