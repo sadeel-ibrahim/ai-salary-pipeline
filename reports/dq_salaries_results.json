@@ -1,0 +1,44 @@
+{
+    "DQ_1": {
+        "passed": 3755,
+        "failed": 0,
+        "pass_percentage": 100.0,
+        "status": "PASS"
+    },
+    "DQ_2": {
+        "passed": 2584,
+        "failed": 1171,
+        "pass_percentage": 68.81,
+        "status": "FAIL"
+    },
+    "DQ_3": {
+        "passed": 3755,
+        "failed": 0,
+        "pass_percentage": 100.0,
+        "status": "PASS"
+    },
+    "DQ_4": {
+        "passed": 3755,
+        "failed": 0,
+        "pass_percentage": 100.0,
+        "status": "PASS"
+    },
+    "DQ_5": {
+        "passed": 3755,
+        "failed": 0,
+        "pass_percentage": 100.0,
+        "status": "PASS"
+    },
+    "ISO3_CHECK": {
+        "passed": 3755,
+        "failed": 0,
+        "pass_percentage": 100.0,
+        "status": "PASS"
+    },
+    "DQ_10": {
+        "raw_rows": 3755,
+        "clean_rows": 2584,
+        "quarantine_rows": 1171,
+        "status": "PASS"
+    }
+}

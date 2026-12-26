@@ -9,9 +9,8 @@ report_path = Path("reports/dq_results.json")
 
 col_clean = pd.read_csv(clean_dir / "cost_of_living_2024_iso3.csv")
 inf_clean = pd.read_csv(clean_dir / "global_inflation_iso3.csv")
-con = duckdb.connect()
-inf_long = con.execute(
-    "SELECT * FROM read_parquet(?)", [str(clean_dir / "global_inflation_long.parquet")]
+inf_long = duckdb.read_parquet(
+    str(clean_dir / "global_inflation_long.parquet")
 ).df()
 mart = pd.read_csv(clean_dir / "country_economics_2024.csv")
 
@@ -104,3 +103,8 @@ report = {
 report_path.parent.mkdir(parents=True, exist_ok=True)
 report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
 print(f"Updated {report_path}")
+
+if not all([r6_ok, r7_ok, r8_ok, r9_ok]):
+    raise RuntimeError("Data quality validation failed.")
+
+print("All economic data quality rules passed.")
