@@ -1,0 +1,29 @@
+{
+    "source": "data\\raw\\world_bank_inflation\\ingest_date=2026-12-26\\world_bank_inflation.json",
+    "raw_rows": 1330,
+    "clean_rows": 885,
+    "quarantine_rows": 445,
+    "rules": {
+        "WB_DQ_1_ISO3": {
+            "passed": 1075,
+            "failed": 255
+        },
+        "WB_DQ_2_YEAR": {
+            "passed": 1330,
+            "failed": 0
+        },
+        "WB_DQ_3_NOT_NULL": {
+            "passed": 1130,
+            "failed": 200
+        },
+        "WB_DQ_4_UNIQUE": {
+            "passed": 1310,
+            "failed": 20
+        },
+        "WB_DQ_5_INDICATOR": {
+            "passed": 1330,
+            "failed": 0
+        }
+    },
+    "row_reconciliation": true
+}
