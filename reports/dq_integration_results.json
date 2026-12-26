@@ -1,0 +1,14 @@
+{
+    "input_salary_rows": 2584,
+    "curated_fact_rows": 2584,
+    "country_dimension_rows": 78,
+    "year_dimension_rows": 4,
+    "missing_cost_of_living": 6,
+    "missing_inflation": 8,
+    "complete_purchasing_power": 2573,
+    "country_orphans": 0,
+    "year_orphans": 0,
+    "row_reconciliation": true,
+    "referential_integrity": "PASS",
+    "cost_of_living_reference_year": 2024
+}
