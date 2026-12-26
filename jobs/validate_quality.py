@@ -104,10 +104,7 @@ report_path.parent.mkdir(parents=True, exist_ok=True)
 report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
 print(f"Updated {report_path}")
 
-for name, ok in [("Rule 6", r6), ("Rule 7", r7), ("Rule 8", r8), ("Rule 9", r9)]:
-    print(f"{name}: {'PASS' if ok else 'FAIL'}")
-
-if not all([r6, r7, r8, r9]):
+if not all([r6_ok, r7_ok, r8_ok, r9_ok]):
     raise RuntimeError("Data quality validation failed.")
 
 print("All economic data quality rules passed.")
